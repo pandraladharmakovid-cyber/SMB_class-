@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusFlow — Study Timer</title>
+  <style>
+    :root{--bg:#eef1ff;--card:#fff;--ink:#172033;--muted:#7b8499;--purple:#6657df;--line:#e5e8f2}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+    .card{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 50px #2e356b15}
+    .brand{font-weight:800;font-size:18px}.brand span{color:var(--purple)}h1{font-size:28px;margin:20px 0 4px}.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+    .timer{width:230px;height:230px;margin:20px auto;border-radius:50%;background:conic-gradient(var(--purple) var(--progress,100%),#edf0fa 0);display:grid;place-items:center}
+    .timer-inner{width:208px;height:208px;border-radius:50%;background:#fff;display:grid;place-items:center}.time{font-size:54px;font-weight:800;letter-spacing:-3px}.mode{color:var(--muted);font-size:13px;margin-top:-42px}
+    .controls{display:flex;justify-content:center;gap:10px;margin:20px 0}.controls button,.length button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.controls .primary{background:var(--purple);color:#fff;border-color:var(--purple);min-width:110px}.controls button:disabled{opacity:.5}
+    .length{display:flex;justify-content:center;gap:8px}.length button{padding:8px 12px;font-size:13px}.length button.active{background:#efedff;border-color:#dcd6ff;color:var(--purple)}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">Focus<span>Flow</span></div>
+    <h1>Study timer</h1>
+    <p class="sub">One task. One timer. Deep focus.</p>
+    <div class="timer" id="ring"><div class="timer-inner"><div class="time" id="time">25:00</div><div class="mode" id="mode">FOCUS</div></div></div>
+    <div class="controls"><button id="reset">Reset</button><button class="primary" id="start">Start</button></div>
+    <div class="length" aria-label="Timer length"><button class="active" data-minutes="25">25 min</button><button data-minutes="45">45 min</button><button data-minutes="50">50 min</button></div>
+  </main>
+  <script>
+    const timeEl=document.getElementById('time'),ring=document.getElementById('ring'),startBtn=document.getElementById('start');
+    let duration=25*60,remaining=duration,timer=null;
+    function render(){
+      const m=Math.floor(remaining/60),s=remaining%60;
+      timeEl.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      ring.style.setProperty('--progress',`${remaining/duration*100}%`);
+      document.title=timer?`${timeEl.textContent} — Study Timer`:'Study Timer';
+    }
+    function pause(){clearInterval(timer);timer=null;startBtn.textContent='Start'}
+    startBtn.addEventListener('click',()=>{
+      if(timer){pause();return}
+      if(remaining<=0)remaining=duration;
+      startBtn.textContent='Pause';
+      timer=setInterval(()=>{remaining--;if(remaining<=0){pause();remaining=0;render();document.getElementById('mode').textContent='COMPLETE';return}render()},1000);
+    });
+    document.getElementById('reset').addEventListener('click',()=>{pause();remaining=duration;document.getElementById('mode').textContent='FOCUS';render()});
+    document.querySelectorAll('[data-minutes]').forEach(button=>button.addEventListener('click',()=>{
+      pause();document.querySelectorAll('[data-minutes]').forEach(b=>b.classList.remove('active'));button.classList.add('active');
+      duration=Number(button.dataset.minutes)*60;remaining=duration;document.getElementById('mode').textContent='FOCUS';render();
+    }));
+    render();
+  </script>
+</body>
+</html>

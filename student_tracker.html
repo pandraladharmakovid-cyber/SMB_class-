@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>PocketWise — Student Expense Tracker</title>
+  <style>
+    :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#778198;--line:#e8ebf2;--purple:#7058e8;--green:#169b72;--red:#dc5a68;--shadow:0 12px 35px #2635570c}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+    .app{min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1120px)/2),24px)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.5px}.logo{height:38px;width:38px;border-radius:12px;background:var(--purple);display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:0 5px 12px #7058e844}.top-note{color:var(--muted);font-size:13px}
+    main{max-width:1120px;margin:38px auto;padding:0 24px 50px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.eyebrow{color:var(--purple);font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:1.3px}.intro h1{font-size:30px;letter-spacing:-1px;margin:5px 0}.intro p{margin:0;color:var(--muted)}.month{color:var(--muted);font-size:13px}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:21px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:19px 21px;position:relative;overflow:hidden}.stat-label{font-size:13px;color:var(--muted);font-weight:600}.stat-value{font-size:26px;font-weight:800;letter-spacing:-.7px;margin-top:8px}.stat-icon{position:absolute;right:18px;top:18px;width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:#f0edff;color:var(--purple);font-size:18px}.stat:nth-child(2) .stat-icon{background:#e8f8f2;color:var(--green)}.stat:nth-child(3) .stat-icon{background:#fff3e7;color:#db8b36}.subtext{font-size:12px;color:var(--muted);margin-top:3px}
+    .layout{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}.panel{padding:22px}.panel-title{font-size:17px;font-weight:750;margin:0 0 4px}.panel-desc{font-size:13px;color:var(--muted);margin:0 0 20px}.field{margin-bottom:15px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#4e5870}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #e2e6ef;border-radius:10px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7058e817}.amount-wrap{position:relative}.amount-wrap span{position:absolute;left:12px;top:10px;color:var(--muted)}.amount-wrap input{padding-left:29px}.primary{border:0;border-radius:10px;background:var(--purple);color:white;font-weight:700;width:100%;padding:12px;box-shadow:0 5px 12px #7058e82c;transition:.15s}.primary:hover{background:#6048d7;transform:translateY(-1px)}
+    .list-panel{padding:0;overflow:hidden}.list-head{display:flex;align-items:center;justify-content:space-between;padding:21px 22px 15px}.list-head .panel-desc{margin:3px 0 0}.filters{display:flex;gap:9px;align-items:center}.filters select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;color:#515b71;font-size:12px}.search{width:150px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;outline:none}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}thead{background:#fafbfe;color:#8a93a6;font-size:11px;text-transform:uppercase;letter-spacing:.6px}th{font-weight:700;padding:11px 20px}td{padding:14px 20px;border-top:1px solid #f0f1f5;font-size:13px}.category-cell{display:flex;align-items:center;gap:10px;font-weight:650}.cat-icon{height:34px;width:34px;border-radius:10px;display:grid;place-items:center;background:#f1efff;font-size:16px}.muted{color:var(--muted)}.money{font-weight:750}.delete{border:0;background:transparent;color:#a1a8b7;font-size:18px;padding:3px 7px;border-radius:6px}.delete:hover{background:#fff0f1;color:var(--red)}.empty{text-align:center;padding:45px 20px;color:var(--muted)}.empty b{display:block;color:#48536b;font-size:15px;margin-bottom:4px}.footer{display:flex;justify-content:space-between;color:#9aa2b2;font-size:11px;padding:13px 21px;border-top:1px solid var(--line)}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#172033;color:#fff;padding:11px 17px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){main{margin-top:25px}.layout{grid-template-columns:1fr}.summary{gap:10px}.stat{padding:15px}.stat-value{font-size:22px}.stat-icon{right:12px;top:12px;width:31px;height:31px}.list-head{align-items:flex-start;gap:12px;flex-direction:column}.filters{width:100%;flex-wrap:wrap}.search{flex:1}.top-note{display:none}}
+    @media(max-width:480px){.summary{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column;gap:8px}.intro h1{font-size:26px}.topbar{padding:0 18px}main{padding:0 15px 35px}.panel{padding:18px}.list-panel{padding:0}.stat-value{font-size:23px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><div class="brand"><div class="logo">₹</div> PocketWise</div><div class="top-note">A little clarity for your money ✨</div></header>
+  <main>
+    <section class="intro"><div><div class="eyebrow">Your money, made simple</div><h1>Student expense tracker</h1><p>See where your money goes. Make every rupee count.</p></div><div class="month" id="monthLabel"></div></section>
+    <section class="summary" aria-label="Expense summary">
+      <article class="stat"><div class="stat-label">Spent this month</div><div class="stat-value" id="spent">₹0</div><div class="subtext">Your total expenses</div><div class="stat-icon">↗</div></article>
+      <article class="stat"><div class="stat-label">Transactions</div><div class="stat-value" id="count">0</div><div class="subtext">Expenses recorded</div><div class="stat-icon">▤</div></article>
+      <article class="stat"><div class="stat-label">Top category</div><div class="stat-value" id="topCategory">—</div><div class="subtext">Where you spend the most</div><div class="stat-icon">◎</div></article>
+    </section>
+    <section class="layout">
+      <form class="panel" id="expenseForm">
+        <h2 class="panel-title">Add an expense</h2><p class="panel-desc">Log a purchase to keep your spending in check.</p>
+        <div class="field"><label for="title">What did you spend on?</label><input id="title" maxlength="60" placeholder="e.g. Lunch with friends" required></div>
+        <div class="field"><label for="amount">Amount</label><div class="amount-wrap"><span>₹</span><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div>
+        <div class="field"><label for="category">Category</label><select id="category"><option>Food</option><option>Transport</option><option>Books & study</option><option>Shopping</option><option>Entertainment</option><option>Bills</option><option>Other</option></select></div>
+        <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+        <button class="primary" type="submit">＋ &nbsp;Add expense</button>
+      </form>
+      <section class="panel list-panel">
+        <div class="list-head"><div><h2 class="panel-title">Recent expenses</h2><p class="panel-desc">Your latest spending activity</p></div><div class="filters"><input class="search" id="search" placeholder="⌕  Search expenses" aria-label="Search expenses"><select id="filterCategory" aria-label="Filter category"><option value="All">All categories</option><option>Food</option><option>Transport</option><option>Books & study</option><option>Shopping</option><option>Entertainment</option><option>Bills</option><option>Other</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Expense</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table><div id="empty" class="empty" hidden><b>No expenses yet</b>Add your first expense using the form.</div></div>
+        <div class="footer"><span id="shownCount">0 expenses</span><span>Saved on this device</span></div>
+      </section>
+    </section>
+  </main>
+</div><div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const KEY = 'pocketwise-expenses-v1';
+  const icons = {'Food':'🍜','Transport':'🚌','Books & study':'📚','Shopping':'🛍️','Entertainment':'🎬','Bills':'🧾','Other':'✨'};
+  let expenses = [];
+  try { expenses = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(expenses)) expenses = []; } catch { expenses = []; }
+  const $ = id => document.getElementById(id);
+  const today = new Date();
+  $('date').value = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  $('monthLabel').textContent = today.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+  const money = n => '₹' + Number(n).toLocaleString('en-IN',{minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits:2});
+  const safe = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function render(){
+    const monthKey = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}`;
+    const monthly = expenses.filter(e => e.date && e.date.slice(0,7) === monthKey);
+    $('spent').textContent = money(monthly.reduce((sum,e)=>sum + Number(e.amount||0),0));
+    $('count').textContent = monthly.length;
+    const totals = {}; monthly.forEach(e => totals[e.category]=(totals[e.category]||0)+Number(e.amount||0));
+    const top = Object.entries(totals).sort((a,b)=>b[1]-a[1])[0]; $('topCategory').textContent = top ? `${icons[top[0]]||''} ${top[0]}` : '—';
+    const category = $('filterCategory').value, query = $('search').value.trim().toLowerCase();
+    const shown = [...expenses].filter(e => (category==='All'||e.category===category) && `${e.title} ${e.category}`.toLowerCase().includes(query)).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
+    $('expenseRows').innerHTML = shown.map(e=>`<tr><td><div class="category-cell"><span class="cat-icon">${icons[e.category]||'✨'}</span><span>${safe(e.title)}<br><span class="muted" style="font-weight:400;font-size:11px">${safe(e.category)}</span></span></div></td><td class="muted">${new Date(e.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</td><td class="money">${money(Number(e.amount))}</td><td><button class="delete" data-delete="${safe(e.id)}" aria-label="Delete ${safe(e.title)}" title="Delete expense">×</button></td></tr>`).join('');
+    $('empty').hidden = shown.length>0; $('shownCount').textContent = `${shown.length} expense${shown.length===1?'':'s'}`;
+  }
+  function save(){localStorage.setItem(KEY,JSON.stringify(expenses));render()}
+  let toastTimer; function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+  $('expenseForm').addEventListener('submit', e=>{e.preventDefault();const title=$('title').value.trim(),amount=Number($('amount').value),date=$('date').value;if(!title||!Number.isFinite(amount)||amount<=0||!date){toast('Please enter a valid expense.');return}expenses.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,amount,category:$('category').value,date,createdAt:Date.now()});save();e.target.reset();$('date').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);toast('Expense added. Nice and easy!')});
+  $('expenseRows').addEventListener('click',e=>{const btn=e.target.closest('[data-delete]');if(!btn)return;expenses=expenses.filter(item=>item.id!==btn.dataset.delete);save();toast('Expense deleted.')});
+  $('search').addEventListener('input',render);$('filterCategory').addEventListener('change',render);render();
+})();
+</script>
+</body>
+</html>
